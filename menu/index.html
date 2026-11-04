@@ -10,6 +10,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#081E20">
 <link rel="canonical" href="https://www.villaluzi1737.com/menu/">
+<link rel="alternate" hreflang="it" href="https://www.villaluzi1737.com/menu/">
+<link rel="alternate" hreflang="en" href="https://www.villaluzi1737.com/en/menu/">
+<!-- @include:menu-lingua -->
 <link rel="icon" type="image/png" href="/assets/img/LS-Icon.png">
 
 <meta property="og:title" content="La cucina · Il Segreto, Villa Luzi 1737">
@@ -138,6 +141,43 @@ h1.testata-titolo {
 }
 .facce a:hover, .facce a:focus-visible { border-color: var(--oro-chiaro); color: var(--oro-chiaro); }
 .facce a[aria-current]:hover, .facce a[aria-current]:focus-visible { background: var(--oro-chiaro); color: var(--verde-notte); }
+
+/* ── la lingua: IT ed EN, sotto le due facce ──
+   Lo stesso disegno delle facce, più raccolto: la lingua attiva è
+   piena come la faccia attiva. Fra le due solo spazio, niente
+   separatori. Il disegno è alto 36px, il bersaglio del dito 44px
+   (::after). I link portano ?lang=: lo script in testa
+   (partials/menu-lingua.html) salva la scelta. */
+.lingue {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.lingue a {
+  position: relative;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: clamp(10px, 2.8vw, 11px);
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-decoration: none;
+  color: var(--oro);
+  border: 1px solid var(--oro);
+  border-radius: 999px;
+  min-width: 48px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+}
+.lingue a::after { content: ""; position: absolute; inset: -5px -3px; }
+.lingue a[aria-current] {
+  background: var(--oro);
+  color: var(--verde-notte);
+}
+.lingue a:hover, .lingue a:focus-visible { border-color: var(--oro-chiaro); color: var(--oro-chiaro); }
+.lingue a[aria-current]:hover, .lingue a[aria-current]:focus-visible { background: var(--oro-chiaro); color: var(--verde-notte); }
 
 /* ── nastro delle portate: sempre a portata di pollice ──
    Scorre a QUALUNQUE larghezza. I margini automatici sulla prima
@@ -313,6 +353,10 @@ h2.categoria {
   <nav class="facce" aria-label="Le due carte">
     <a href="/menu/" aria-current="page">Cucina</a>
     <a href="/menu/cantina/">Cantina</a>
+  </nav>
+  <nav class="lingue" aria-label="Lingua">
+    <a href="/menu/?lang=it" hreflang="it" lang="it" aria-current="true">IT</a>
+    <a href="/en/menu/?lang=en" hreflang="en" lang="en">EN</a>
   </nav>
 
   <nav class="nastro" aria-label="Le portate">

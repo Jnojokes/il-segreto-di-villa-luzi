@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>The kitchen · Villa Luzi 1737 · Treia, Marche</title>
+<meta name="description" content="The kitchen of Il Segreto, the restaurant of Villa Luzi 1737 in Treia: starters, Mancini pasta, mains from the grill, pizza and desserts, in a house built in 1737.">
+<!-- La faccia inglese di /menu/, la pagina del QR sul tavolo: ci si arriva da lì (lo script in testa o il link EN). Nessun link dal sito, fuori sitemap, noindex come l'italiana. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#081E20">
+<link rel="canonical" href="https://www.villaluzi1737.com/en/menu/">
+<link rel="alternate" hreflang="it" href="https://www.villaluzi1737.com/menu/">
+<link rel="alternate" hreflang="en" href="https://www.villaluzi1737.com/en/menu/">
+<!-- @include:menu-lingua -->
+<link rel="icon" type="image/png" href="/assets/img/LS-Icon.png">
+
+<meta property="og:title" content="The kitchen · Il Segreto, Villa Luzi 1737">
+<meta property="og:description" content="The kitchen of Il Segreto: starters, Mancini pasta, mains from the grill, pizza and desserts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.villaluzi1737.com/en/menu/">
+<meta property="og:image" content="https://www.villaluzi1737.com/assets/tavola.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap"></noscript>
+
+<style>
+/* ═══════════════════════════════════════════════════════════
+   THE KITCHEN · /en/menu/, la faccia inglese di /menu/ (novembre
+   2026). Stessa pagina, stesse classi, stesse ancore: cambiano
+   solo i testi, e piatti e prezzi arrivano da
+   content/menu/carta.en.json. Il CSS è una copia di quello di
+   /menu/: se cambia la grafica là, si cambia anche qui. L'altra
+   faccia in inglese è /en/menu/cantina/.
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --verde-notte: #081E20;
+  --fondo: #0A2426;
+  --oro: #C9A079;
+  --oro-chiaro: #DDBE93;
+  --oro-velato: rgba(201, 160, 121, 0.4);
+  --avorio: #F4ECDC;
+  --velo: rgba(244, 236, 220, 0.72);
+  --rosa-rame: #D49785;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 160, 121, 0.14) 0%, transparent 52%),
+    radial-gradient(ellipse at 50% 100%, rgba(8, 30, 32, 0.9) 0%, transparent 70%),
+    var(--verde-notte);
+  color: var(--avorio);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+/* grana di velluto */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  z-index: 3;
+}
+
+.carta {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: clamp(40px, 9vw, 64px) 24px 72px;
+  text-align: center;
+}
+
+/* ── testata ── */
+.testata-logo { width: 64px; height: auto; margin: 0 auto; opacity: 0.95; }
+.testata-nome {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: clamp(21px, 5.6vw, 27px);
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+  margin-top: 18px;
+}
+.testata-motto {
+  font-style: italic;
+  color: var(--velo);
+  font-size: clamp(17px, 4.6vw, 20px);
+  margin-top: 6px;
+}
+h1.testata-titolo {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 400;
+  color: var(--oro-chiaro);
+  font-size: clamp(15px, 4.1vw, 18px);
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  text-transform: uppercase;
+  margin-top: 30px;
+}
+.testata-filo {
+  width: 54px;
+  height: 1px;
+  background: var(--oro-velato);
+  margin: 22px auto 0;
+}
+
+/* ── le due facce della carta: interruttore, non nav del sito ──
+   Bordo in oro pieno e non velato: a 1px l'oro velato sul verde
+   notte sta a 2,2:1, sotto i 3:1 che WCAG chiede al contorno di
+   un controllo. L'oro pieno regge 5,7:1 anche sotto l'alone. */
+.facce {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.facce a {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: clamp(11px, 3vw, 12px);
+  letter-spacing: 0.2em;
+  text-indent: 0.2em; /* compensa la spaziatura sull'ultima lettera */
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--oro);
+  border: 1px solid var(--oro);
+  border-radius: 999px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 clamp(18px, 5vw, 26px);
+}
+.facce a[aria-current] {
+  background: var(--oro);
+  color: var(--verde-notte);
+}
+.facce a:hover, .facce a:focus-visible { border-color: var(--oro-chiaro); color: var(--oro-chiaro); }
+.facce a[aria-current]:hover, .facce a[aria-current]:focus-visible { background: var(--oro-chiaro); color: var(--verde-notte); }
+
+/* ── la lingua: IT ed EN, sotto le due facce ──
+   Lo stesso disegno delle facce, più raccolto: la lingua attiva è
+   piena come la faccia attiva. Fra le due solo spazio, niente
+   separatori. Il disegno è alto 36px, il bersaglio del dito 44px
+   (::after). I link portano ?lang=: lo script in testa
+   (partials/menu-lingua.html) salva la scelta. */
+.lingue {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.lingue a {
+  position: relative;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: clamp(10px, 2.8vw, 11px);
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-decoration: none;
+  color: var(--oro);
+  border: 1px solid var(--oro);
+  border-radius: 999px;
+  min-width: 48px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+}
+.lingue a::after { content: ""; position: absolute; inset: -5px -3px; }
+.lingue a[aria-current] {
+  background: var(--oro);
+  color: var(--verde-notte);
+}
+.lingue a:hover, .lingue a:focus-visible { border-color: var(--oro-chiaro); color: var(--oro-chiaro); }
+.lingue a[aria-current]:hover, .lingue a[aria-current]:focus-visible { background: var(--oro-chiaro); color: var(--verde-notte); }
+
+/* ── nastro delle portate: sempre a portata di pollice ──
+   Scorre a QUALUNQUE larghezza. I margini automatici sulla prima
+   e sull'ultima voce centrano il nastro quando lo spazio avanza e
+   si azzerano quando manca: con justify-content: center la parte
+   che esce a sinistra finiva fuori schermo e nessuno scroll la
+   riportava indietro (misurato: fra 431 e 660px la prima voce
+   usciva fino a 69px oltre il bordo sinistro). */
+.nastro {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-top: 34px;
+  padding: 13px 8px;
+  background: rgba(8, 30, 32, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(201, 160, 121, 0.22);
+  border-bottom: 1px solid rgba(201, 160, 121, 0.22);
+  display: flex;
+  justify-content: flex-start;
+  gap: clamp(14px, 4vw, 26px);
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.nastro::-webkit-scrollbar { display: none; }
+/* Su schermo largo lo scorrimento non si scopre (barra nascosta, niente
+   dito): il nastro esce dalla colonna quanto basta a mostrare tutte le
+   portate, centrato. In inglese le otto voci chiedono 686px
+   (misurati il 4/11/2026) contro i 572 della colonna; scorre solo
+   se non basta la finestra. */
+@media (min-width: 720px) {
+  .nastro {
+    width: max-content;
+    min-width: 100%;
+    max-width: calc(100vw - 48px);
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
+.nastro a:first-child { margin-inline-start: auto; }
+.nastro a:last-child { margin-inline-end: auto; }
+.nastro a {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: clamp(10px, 2.8vw, 12px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--oro);
+  text-decoration: none;
+}
+.nastro a:hover, .nastro a:focus-visible { color: var(--oro-chiaro); }
+
+/* ── la presentazione: sotto il nastro, non sopra ──
+   Sopra il nastro costava una schermata e mezza di prosa prima
+   del primo piatto su un iPhone SE (nastro a y=828 su 568 di
+   viewport). Qui il nastro resta sopra la piega e si incolla
+   subito, e la presentazione è comunque la prima cosa che si
+   legge scorrendo. */
+.presentazione {
+  max-width: 34em;
+  margin: clamp(34px, 8vw, 44px) auto 0;
+  font-style: italic;
+  color: var(--velo);
+  font-size: clamp(16px, 4.3vw, 19px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.presentazione p + p { margin-top: 14px; }
+.presentazione-filo {
+  width: 54px;
+  height: 1px;
+  background: var(--oro-velato);
+  margin: clamp(30px, 7vw, 38px) auto 0;
+}
+
+/* ── categorie e piatti ── */
+.categoria-blocco { margin-top: clamp(48px, 11vw, 64px); scroll-margin-top: 72px; }
+h2.categoria {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(16px, 4.4vw, 20px);
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  text-transform: uppercase;
+  color: var(--oro-chiaro);
+}
+.piatto { margin-top: clamp(26px, 6.4vw, 34px); }
+.piatto-nome {
+  font-size: clamp(19px, 5.2vw, 23px);
+  color: var(--avorio);
+  max-width: 42ch;
+  margin: 0 auto;
+  line-height: 1.4;
+  /* righe pari: a 390px "…della Marca" restava sopra e "IGP" da solo sotto */
+  text-wrap: balance;
+}
+.piatto-dettaglio {
+  font-style: italic;
+  font-size: clamp(16px, 4.3vw, 19px);
+  color: var(--rosa-rame);
+  margin-top: 2px;
+  /* come i nomi: a 390px "tradizione" e "croccanti" restavano soli sull'ultima riga */
+  text-wrap: balance;
+}
+/* la nota del piatto, "(Sundays only)": dopo il nome, in corsivo come sul menù stampato */
+.piatto-nota {
+  font-style: italic;
+  color: var(--rosa-rame);
+}
+.piatto-prezzo {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: clamp(13px, 3.6vw, 15px);
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  color: var(--oro);
+  margin-top: 6px;
+}
+.categoria-nota {
+  font-style: italic;
+  font-size: clamp(15px, 4vw, 18px);
+  color: var(--velo);
+  margin-top: clamp(24px, 6vw, 32px);
+  text-wrap: balance;
+}
+/* il cover charge, da content/menu/carta.en.json: in fondo alla carta, come un prezzo */
+.coperto {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: clamp(13px, 3.6vw, 15px);
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  color: var(--oro);
+  margin-top: clamp(48px, 11vw, 64px);
+}
+
+/* ── congedo ── */
+.congedo { margin-top: clamp(60px, 14vw, 84px); }
+.congedo-filo {
+  width: 54px;
+  height: 1px;
+  background: var(--oro-velato);
+  margin: 0 auto 26px;
+}
+.congedo-motto {
+  font-style: italic;
+  color: var(--velo);
+  font-size: clamp(17px, 4.6vw, 20px);
+}
+.congedo-riga {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  color: rgba(244, 236, 220, 0.5);
+  margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<main class="carta">
+
+  <img class="testata-logo" src="/assets/img/LS-Mark.png" alt="Il Segreto, Villa Luzi 1737" width="128" height="128">
+  <p class="testata-nome">IL SEGRETO</p>
+  <p class="testata-motto" lang="it">Dove il tempo si ferma</p>
+  <h1 class="testata-titolo">The kitchen</h1>
+  <div class="testata-filo" aria-hidden="true"></div>
+
+  <nav class="facce" aria-label="The two menus">
+    <a href="/en/menu/" aria-current="page">Food</a>
+    <a href="/en/menu/cantina/">Wine</a>
+  </nav>
+  <nav class="lingue" aria-label="Language">
+    <a href="/menu/?lang=it" hreflang="it" lang="it">IT</a>
+    <a href="/en/menu/?lang=en" hreflang="en" lang="en" aria-current="true">EN</a>
+  </nav>
+
+  <nav class="nastro" aria-label="The courses">
+    <a href="#antipasti">Starters</a>
+    <a href="#primi">First courses</a>
+    <a href="#secondi">Mains</a>
+    <a href="#pizze-rosse">Pizza</a>
+    <a href="#fritti">Fried</a>
+    <a href="#tagli">Cuts</a>
+    <a href="#contorni">Sides</a>
+    <a href="#dessert">Desserts</a>
+  </nav>
+
+  <!-- La presentazione in inglese, dal prompt del 4 novembre 2026: sono i
+       tre paragrafi di /menu/ tradotti. Se cambiano là, si traducono anche qui. -->
+  <div class="presentazione">
+    <p>On the edge of Treia stands a house built in 1737, and inside it a kitchen that looks ahead. This is where Il Segreto begins: with respect for a place that has lived through three centuries, and the wish to tell the story of the Marche in today's language.</p>
+    <p>The kitchen team of chef Jan Paul Kana, Regional Head of the Chefs of the Marche, chooses every ingredient one by one: Mancini pasta, PGI pork from the Marche, rabbit from Arcevia, ciauscolo and crescia from these hills. Then they bring it to the table without hurry. Alongside, the grill: the live fire that is still the heart of everything.</p>
+    <p>Then there are the park, the pool, the long evenings. Because here, at the table, time stands still.</p>
+  </div>
+  <div class="presentazione-filo" aria-hidden="true"></div>
+
+  <!-- Piatti, prezzi e note delle sezioni arrivano da content/menu/carta.en.json,
+       che la build tiene allineata a content/menu/carta.json: si cambiano lì.
+       Qui restano titoli (gli stessi del JSON), ordine e il posto di ogni nota
+       (vedi carta() in build.js). -->
+  <section class="categoria-blocco" id="antipasti" aria-label="Starters">
+    <h2 class="categoria">Starters</h2>
+    <!-- @carta-qr:antipasti -->
+  </section>
+
+  <section class="categoria-blocco" id="primi" aria-label="First courses">
+    <h2 class="categoria">First courses</h2>
+    <!-- @carta-qr:primi -->
+  </section>
+
+  <section class="categoria-blocco" id="secondi" aria-label="Main courses">
+    <h2 class="categoria">Main courses</h2>
+    <!-- @carta-qr:secondi -->
+  </section>
+
+  <!-- La nota dell'impasto vale per tutte le pizze: sta in testa, come sulla
+       carta stampata. -->
+  <section class="categoria-blocco" id="pizze-rosse" aria-label="Red pizzas">
+    <h2 class="categoria">Red pizzas</h2>
+    <!-- @carta-qr-nota:pizze-rosse -->
+    <!-- @carta-qr:pizze-rosse -->
+  </section>
+
+  <section class="categoria-blocco" id="pizze-bianche" aria-label="White pizzas">
+    <h2 class="categoria">White pizzas</h2>
+    <!-- @carta-qr:pizze-bianche -->
+  </section>
+
+  <section class="categoria-blocco" id="fritti" aria-label="From the fryer">
+    <h2 class="categoria">From the fryer</h2>
+    <!-- @carta-qr:fritti -->
+  </section>
+
+  <section class="categoria-blocco" id="tagli" aria-label="Meat by the cut">
+    <h2 class="categoria">Meat by the cut</h2>
+    <!-- @carta-qr:carni-al-taglio -->
+    <!-- @carta-qr-nota:carni-al-taglio -->
+  </section>
+
+  <section class="categoria-blocco" id="contorni" aria-label="Side dishes">
+    <h2 class="categoria">Side dishes</h2>
+    <!-- @carta-qr:contorni -->
+  </section>
+
+  <section class="categoria-blocco" id="dessert" aria-label="Desserts">
+    <h2 class="categoria">Desserts</h2>
+    <!-- @carta-qr:dessert -->
+  </section>
+
+  <!-- @carta-coperto:qr -->
+
+  <footer class="congedo">
+    <div class="congedo-filo" aria-hidden="true"></div>
+    <p class="congedo-motto" lang="it">Il Segreto, dove il tempo si ferma.</p>
+    <p class="congedo-riga">VILLA LUZI 1737 · CONTRADA CHIARAVALLE 49 · TREIA (MC)</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+{
+  "aggiornato": "2026-11-04",
+  "lingua": "en",
+  "coperto": 3,
+  "sezioni": [
+    {
+      "id": "antipasti",
+      "titolo": "Starters",
+      "piatti": [
+        {"nome": "Sformato di Zucca e Gorgonzola", "descrizione": "pumpkin and gorgonzola flan with crispy bacon chips", "prezzo": 12},
+        {"nome": "Battuta di Manzo", "descrizione": "beef tartare on Parmigiano fondue with toasted hazelnuts", "prezzo": 14},
+        {"nome": "Arancino Croccante", "descrizione": "crispy fried rice ball on a bed of tomato with chopped pistachios", "prezzo": 10},
+        {"nome": "Tagliere Degustazione", "descrizione": "tasting board with traditional soup and tripe", "prezzo": 18},
+        {"nome": "Coratella d’Agnello", "descrizione": "lamb offal with onion", "prezzo": 8},
+        {"nome": "Carpaccio di Manzo", "descrizione": "beef carpaccio on a chickpea fritter with fennel salad", "prezzo": 15},
+        {"nome": "Degustazione di Formaggi", "descrizione": "cheese selection", "prezzo": 15},
+        {"nome": "Prosciutto al Coltello di Suino della Marca IGP", "descrizione": "hand-carved ham, Marche pork PGI", "prezzo": 18},
+        {"nome": "Prosciutto Pata Negra al Coltello", "descrizione": "hand-carved Pata Negra Iberian ham, 100 g", "prezzo": 28}
+      ]
+    },
+    {
+      "id": "primi",
+      "titolo": "First courses",
+      "piatti": [
+        {"nome": "Tagliatelle ai Porcini", "descrizione": "tagliatelle with porcini mushrooms and crispy guanciale (cured pork cheek)", "prezzo": 18},
+        {"nome": "Pappardelle al Cinghiale", "descrizione": "pappardelle with wild boar sauce and mixed berries", "prezzo": 16},
+        {"nome": "Gnocchi de lu Vatte", "descrizione": "gnocchi in duck sauce", "prezzo": 15},
+        {"nome": "Spaghettone alla Gricia", "descrizione": "thick spaghetti, guanciale, pecorino, black pepper", "prezzo": 12},
+        {"nome": "Tortellini in Brodo di Gallina", "descrizione": "tortellini in hen broth", "prezzo": 15},
+        {"nome": "Fusillo al Ragù", "descrizione": "fusilli with meat ragù", "prezzo": 16},
+        {"nome": "Pacchero al Coniglio", "descrizione": "paccheri with rabbit on pea velouté", "prezzo": 16}
+      ]
+    },
+    {
+      "id": "secondi",
+      "titolo": "Main courses",
+      "piatti": [
+        {"nome": "Guancia di Manzo Brasata", "descrizione": "braised beef cheek, slow-cooked in its own juices", "prezzo": 18},
+        {"nome": "Coniglio in Porchetta", "descrizione": "porchetta-style rabbit with aromatic herbs", "prezzo": 20},
+        {"nome": "Stinco di Maiale", "descrizione": "pork shank with chargrilled cauliflower and potatoes", "prezzo": 15},
+        {"nome": "Tagliata di Manzo Argentino", "descrizione": "sliced Argentine beef steak with salt and rosemary", "prezzo": 24},
+        {"nome": "Tagliata di Manzo Argentino ai Porcini", "descrizione": "sliced Argentine beef steak with sautéed porcini mushrooms", "prezzo": 28},
+        {"nome": "Lesso della Tradizione", "nota": "Sundays only", "descrizione": "traditional boiled meats: tongue, hen breast and musetto (pork snout)", "prezzo": 24},
+        {"nome": "Assortimento Misto di Carni", "descrizione": "mixed grill: beef, sausage, capocollo, lamb, ribs and rolled pancetta with onion", "prezzo": 24}
+      ]
+    },
+    {
+      "id": "pizze-rosse",
+      "titolo": "Red pizzas",
+      "nota": "Long-rise dough, selected flours, baked in a wood-fired oven",
+      "piatti": [
+        {"nome": "Margherita", "descrizione": "Greci tomato, fior di latte mozzarella, basil", "prezzo": 10},
+        {"nome": "Bufalina", "descrizione": "Greci tomato, buffalo mozzarella, basil oil", "prezzo": 12},
+        {"nome": "Capricciosa", "descrizione": "Greci tomato, fior di latte, baby artichokes, black olives, mushrooms, cooked ham", "prezzo": 13},
+        {"nome": "Diavola", "descrizione": "Greci tomato, fior di latte, spicy ventricina salami", "prezzo": 12},
+        {"nome": "Lucifero", "descrizione": "Greci tomato, spicy Calabrian ’nduja, burrata", "prezzo": 12},
+        {"nome": "Tempio", "descrizione": "Greci tomato, fior di latte, aubergine cream, pecorino fondue, crispy cured pork loin", "prezzo": 13},
+        {"nome": "Napoli", "descrizione": "Greci tomato, fior di latte, Cantabrian anchovies, crispy capers", "prezzo": 13},
+        {"nome": "Sibilla", "descrizione": "tomato, mozzarella, sautéed chicory, sausage, caramelised onion", "prezzo": 14},
+        {"nome": "Marchigiana", "descrizione": "tomato, mozzarella, ciauscolo (soft Marche salami) and Varnelli anise liqueur, chicory", "prezzo": 14},
+        {"nome": "Sapori d’Inverno", "descrizione": "tomato, mozzarella, pumpkin cream, radicchio, crispy guanciale", "prezzo": 13}
+      ]
+    },
+    {
+      "id": "pizze-bianche",
+      "titolo": "White pizzas",
+      "piatti": [
+        {"nome": "Crescia", "descrizione": "crescia flatbread with onion and rosemary", "prezzo": 7},
+        {"nome": "Hortus", "descrizione": "fior di latte, courgette cream, crispy guanciale, pecorino cream", "prezzo": 13},
+        {"nome": "Diana", "descrizione": "fior di latte, wild boar mortadella, chopped pistachios, burrata, basil oil", "prezzo": 13},
+        {"nome": "Bosco", "descrizione": "fior di latte, porcini mushrooms, truffle", "prezzo": 14},
+        {"nome": "4 Formaggi", "descrizione": "mozzarella, gorgonzola, pecorino cream, Castelmagno, smoked scamorza", "prezzo": 14},
+        {"nome": "Greca", "descrizione": "mozzarella, rocket, feta, walnuts, sun-dried cherry tomatoes, honey", "prezzo": 14},
+        {"nome": "Dell’Orto", "descrizione": "mozzarella, seasonal vegetables", "prezzo": 13},
+        {"nome": "Carpaccio", "descrizione": "crescia flatbread, burrata, carne salada (cured beef), rocket, balsamic glaze", "prezzo": 14}
+      ]
+    },
+    {
+      "id": "fritti",
+      "titolo": "From the fryer",
+      "piatti": [
+        {"nome": "Fritto Misto", "descrizione": "fries, olive all’ascolana (stuffed fried olives), cremini (fried custard), courgette flowers, battered vegetables, sage, for two people", "prezzo": 15}
+      ]
+    },
+    {
+      "id": "carni-al-taglio",
+      "titolo": "Meat by the cut",
+      "nota": "Cuts and sizes: please ask our staff",
+      "piatti": [
+        {"nome": "Marchigiana", "descrizione": "Marche breed beef", "prezzo": 8, "unita": "hg"},
+        {"nome": "Wagyu", "prezzo": 30, "unita": "hg"}
+      ]
+    },
+    {
+      "id": "contorni",
+      "titolo": "Side dishes",
+      "piatti": [
+        {"nome": "Patate Anna", "descrizione": "layered sliced potatoes", "prezzo": 6},
+        {"nome": "Cicoria Ripassata", "descrizione": "pan-sautéed chicory", "prezzo": 6},
+        {"nome": "Bietola", "descrizione": "Swiss chard", "prezzo": 6},
+        {"nome": "Cavolfiore", "descrizione": "cauliflower", "prezzo": 6}
+      ]
+    },
+    {
+      "id": "dessert",
+      "titolo": "Desserts",
+      "piatti": [
+        {"nome": "Cannolo Siciliano", "descrizione": "filled with sweet ricotta", "prezzo": 8},
+        {"nome": "New York Cheesecake", "descrizione": "with salted caramel", "prezzo": 8},
+        {"nome": "Tortino al Cioccolato", "descrizione": "individual chocolate cake", "prezzo": 6},
+        {"nome": "Tiramisù", "prezzo": 6}
+      ]
+    }
+  ]
+}

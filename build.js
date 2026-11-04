@@ -8,7 +8,8 @@
      <!-- @menu:<slug> -->      →  content/eventi/<slug>.menu.json,
                                    reso in HTML (vedi menu() più sotto)
      <!-- @carta-…:<sezione> --> →  content/menu/carta.json, la carta del
-                                   ristorante (vedi carta() più sotto)
+                                   ristorante (carta.en.json nelle pagine
+                                   in inglese; vedi carta() più sotto)
      <!-- @chi-siamo:<parte> --> →  content/il-segreto/chi-siamo.json
                                    (vedi chiSiamo() più sotto)
    I file SENZA marker (incluse le due pagine bloccate) vengono
@@ -284,10 +285,23 @@ function menu(slug) {
 //   segreto  .menu-item > (.menu-item-main > span.menu-item-name + span.menu-item-desc)
 //            + span.menu-item-price · <p> dentro .menu-card-body-inner per la nota
 //            · span.menu-item-note dentro il nome
-const CARTA_REL = 'content/menu/carta.json';
-// L'unità accanto al prezzo, nel formato che ciascuna pagina usava a mano.
-const CARTA_UNITA = { hg: { qr: " all'etto", segreto: ' / hg' } };
-let cartaLetta = null;
+//
+// IN INGLESE (novembre 2026) la stessa carta sta in content/menu/carta.en.json
+// e la legge /en/menu/: stesso formato più "lingua": "en", i nomi dei piatti in
+// italiano come li dice la sala, descrizioni, note e titoli in inglese (il file
+// è carta_sito_en.json, nella cartella _sorgente_en del menù stampato). Ogni
+// pagina legge la carta della sua lingua, da <html lang>. La carta inglese è la
+// stessa carta tradotta: stesse sezioni e stessi piatti nello stesso ordine,
+// stessi nomi, prezzi, unità e coperto, la nota dove ce l'ha l'italiano (vedi
+// allineata()). Se cambia carta.json e carta.en.json resta indietro, la build
+// si ferma: in inglese non deve restare un prezzo vecchio.
+// Per lingua: il file, la parola del coperto, il separatore dei centesimi e
+// l'unità accanto al prezzo, nel formato che ciascuna pagina usava a mano.
+const CARTE = {
+  it: { rel: 'content/menu/carta.json', coperto: 'Coperto', decimali: ',', unita: { hg: { qr: " all'etto", segreto: ' / hg' } } },
+  en: { rel: 'content/menu/carta.en.json', coperto: 'Cover charge', decimali: '.', unita: { hg: { qr: ' per 100 g', segreto: ' / 100 g' } } },
+};
+const carteLette = new Map();
 
 // Mai un segnaposto di testo online: dopo il "[DA CONFERMARE: quale dolce]"
 // finito sulla Candle Experience, un testo con parentesi quadre, "DA
@@ -297,9 +311,13 @@ let cartaLetta = null;
 const SEGNAPOSTO_RE = /[[\]]|\bda (?:spostare|confermare|definire)\b|\blorem\b|\bipsum\b|\bTODO\b|\bTBD\b|\bXXX\b|^\s*(?:null|undefined|nan)\s*$/i;
 const segnaposto = (s) => typeof s === 'string' && SEGNAPOSTO_RE.test(s);
 
-function carta() {
-  if (cartaLetta) return cartaLetta;
-  const errore = (msg) => new Error(`carta non valida: ${CARTA_REL}: ${msg}`);
+function carta(lingua) {
+  if (carteLette.has(lingua)) return carteLette.get(lingua);
+  if (!Object.hasOwn(CARTE, lingua)) {
+    throw new Error(`carta: nessuna carta per le pagine in lingua "${lingua}" (ci sono: ${Object.keys(CARTE).join(', ')})`);
+  }
+  const { rel, unita } = CARTE[lingua];
+  const errore = (msg) => new Error(`carta non valida: ${rel}: ${msg}`);
   const pieno = (v) => typeof v === 'string' && v.trim() !== '';
   const oggetto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
   const testoOpzionale = (v, dove) => {
@@ -315,12 +333,17 @@ function carta() {
 
   let dati;
   try {
-    dati = JSON.parse(fs.readFileSync(path.join(ROOT, CARTA_REL), 'utf8'));
+    dati = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
   } catch (e) {
     throw errore(e.code === 'ENOENT' ? 'file mancante' : `JSON non valido (${e.message})`);
   }
   if (!oggetto(dati)) throw errore('atteso un oggetto con "aggiornato" e "sezioni"');
-  soloChiavi(dati, ['aggiornato', 'coperto', 'sezioni'], '');
+  soloChiavi(dati, ['aggiornato', 'lingua', 'coperto', 'sezioni'], '');
+  // "lingua" dice di che carta si tratta: facoltativa solo in italiano, così
+  // una carta.json ricopiata per sbaglio al posto di carta.en.json ferma la build.
+  if (dati.lingua !== lingua && !(lingua === 'it' && dati.lingua === undefined)) {
+    throw errore(`"lingua" deve essere "${lingua}"${lingua === 'it' ? ' (o mancare)' : ''}, non ${JSON.stringify(dati.lingua)}`);
+  }
   if (dati.coperto !== undefined && dati.coperto !== null) {
     const cent = dati.coperto * 100;
     if (typeof dati.coperto !== 'number' || !Number.isFinite(dati.coperto) || dati.coperto <= 0 || Math.abs(cent - Math.round(cent)) > 1e-6) {
@@ -352,8 +375,8 @@ function carta() {
       if (!pieno(p.nome) || !testoOpzionale(p.nome, `${qui}.nome`)) throw errore(`${qui}.nome mancante o vuoto`);
       if (!testoOpzionale(p.nota, `${qui}.nota`)) throw errore(`${qui}.nota deve essere un testo (o null)`);
       if (!testoOpzionale(p.descrizione, `${qui}.descrizione`)) throw errore(`${qui}.descrizione deve essere un testo (o null)`);
-      if (p.unita !== undefined && p.unita !== null && !Object.hasOwn(CARTA_UNITA, p.unita)) {
-        throw errore(`${qui}.unita "${p.unita}" sconosciuta (ammesse: ${Object.keys(CARTA_UNITA).join(', ')})`);
+      if (p.unita !== undefined && p.unita !== null && !Object.hasOwn(unita, p.unita)) {
+        throw errore(`${qui}.unita "${p.unita}" sconosciuta (ammesse: ${Object.keys(unita).join(', ')})`);
       }
       if (!('prezzo' in p)) throw errore(`${qui}.prezzo mancante (per non pubblicare il piatto: "prezzo": null)`);
       if (p.prezzo === null) {
@@ -378,9 +401,46 @@ function carta() {
     sezioni.set(s.id, { id: s.id, titolo: s.titolo.trim(), nota: pieno(s.nota) ? s.nota.trim() : '', piatti });
   });
 
-  for (const piatto of senzaPrezzo) console.log(`· carta: ${piatto} senza prezzo, non pubblicato`);
-  cartaLetta = { aggiornato: dati.aggiornato, coperto: dati.coperto, sezioni };
-  return cartaLetta;
+  const letta = { lingua, rel, aggiornato: dati.aggiornato, coperto: dati.coperto, sezioni };
+  if (lingua !== 'it') allineata(letta);
+  for (const piatto of senzaPrezzo) console.log(`· ${rel}: ${piatto} senza prezzo, non pubblicato`);
+  carteLette.set(lingua, letta);
+  return letta;
+}
+
+// La carta di un'altra lingua è la carta italiana tradotta. Non si confronta
+// quello che si traduce (titoli, note, descrizioni: la carta inglese spiega
+// anche piatti che in italiano non hanno descrizione); tutto il resto deve
+// coincidere, o la build si ferma con le prime differenze.
+function allineata(t) {
+  const it = carta('it');
+  const diff = [];
+  const euro = (p) => `€${p.prezzo}${p.unita ? `/${p.unita}` : ''}`;
+  const ids = (c) => [...c.sezioni.keys()].join(', ');
+  if (t.coperto !== it.coperto) diff.push(`coperto ${t.coperto} invece di ${it.coperto}`);
+  if (ids(t) !== ids(it)) {
+    diff.push(`sezioni ${ids(t)} invece di ${ids(it)}`);
+  } else {
+    for (const [id, s] of it.sezioni) {
+      const u = t.sezioni.get(id);
+      if (!u.nota !== !s.nota) diff.push(`${id}: nota della sezione ${s.nota ? 'mancante' : 'in più'}`);
+      for (let i = 0; i < Math.max(s.piatti.length, u.piatti.length); i++) {
+        const p = s.piatti[i];
+        const q = u.piatti[i];
+        // Dopo il primo piatto fuori posto il resto della sezione è sfasato:
+        // si segnala quello e si passa alla sezione dopo.
+        if (!q) { diff.push(`${id}: manca «${p.nome}»`); break; }
+        if (!p) { diff.push(`${id}: «${q.nome}» in più`); break; }
+        if (q.nome !== p.nome) { diff.push(`${id}, piatto ${i + 1}: «${q.nome}» invece di «${p.nome}»`); break; }
+        if (q.prezzo !== p.prezzo || q.unita !== p.unita) diff.push(`«${p.nome}» ${euro(q)} invece di ${euro(p)}`);
+        if (!q.nota !== !p.nota) diff.push(`«${p.nome}»: nota ${p.nota ? 'mancante' : 'in più'}`);
+      }
+    }
+  }
+  if (diff.length) {
+    const altre = diff.length > 4 ? ` (e altre ${diff.length - 4})` : '';
+    throw new Error(`carta non allineata: ${t.rel} non segue ${it.rel}: ${diff.slice(0, 4).join('; ')}${altre}. Le due carte si aggiornano insieme`);
+  }
 }
 
 function testoEsatto(s) {
@@ -391,13 +451,14 @@ function testoEsatto(s) {
 
 // Prezzi nel formato che ciascuna pagina usava a mano: /menu/ "€10" e
 // "€8 all'etto" (i centesimi solo se ci sono), /il-segreto/ "€ 10,00" e
-// "€ 8,00 / hg".
-const centesimi = (n) => n.toFixed(2).replace('.', ',');
-function prezzoQr(p) {
-  return `€${Number.isInteger(p.prezzo) ? p.prezzo : centesimi(p.prezzo)}${p.unita ? CARTA_UNITA[p.unita].qr : ''}`;
+// "€ 8,00 / hg". In inglese /en/menu/ "€10" e "€8 per 100 g", i centesimi
+// col punto.
+const centesimi = (n, lingua) => n.toFixed(2).replace('.', CARTE[lingua].decimali);
+function prezzoQr(p, lingua) {
+  return `€${Number.isInteger(p.prezzo) ? p.prezzo : centesimi(p.prezzo, lingua)}${p.unita ? CARTE[lingua].unita[p.unita].qr : ''}`;
 }
-function prezzoSegreto(p) {
-  return `€ ${centesimi(p.prezzo)}${p.unita ? CARTA_UNITA[p.unita].segreto : ''}`;
+function prezzoSegreto(p, lingua) {
+  return `€ ${centesimi(p.prezzo, lingua)}${p.unita ? CARTE[lingua].unita[p.unita].segreto : ''}`;
 }
 
 // Una parentesi breve non si spezza a fine riga: a 390px "(solo / la
@@ -408,17 +469,17 @@ const legaParentesi = (html) => html.replace(/\(([^()]{1,24})\)/g, (m, dentro) =
 const testoPiatto = (s) => legaParentesi(testoEsatto(s));
 const notaPiatto = (p, classe) => (p.nota ? ` <span class="${classe}">${testoPiatto(`(${p.nota})`)}</span>` : '');
 
-function piattiQr(sezione) {
+function piattiQr(sezione, lingua) {
   return sezione.piatti.map((p) => [
     '<div class="piatto">',
     `  <p class="piatto-nome">${testoPiatto(p.nome)}${notaPiatto(p, 'piatto-nota')}</p>`,
     ...(p.descrizione ? [`  <p class="piatto-dettaglio">${testoPiatto(p.descrizione)}</p>`] : []),
-    `  <p class="piatto-prezzo">${prezzoQr(p)}</p>`,
+    `  <p class="piatto-prezzo">${prezzoQr(p, lingua)}</p>`,
     '</div>',
   ].join('\n')).join('\n');
 }
 
-function piattiSegreto(sezione) {
+function piattiSegreto(sezione, lingua) {
   return sezione.piatti.map((p) => {
     const nome = `<span class="menu-item-name">${testoPiatto(p.nome)}${notaPiatto(p, 'menu-item-note')}</span>`;
     const principale = p.descrizione
@@ -427,7 +488,7 @@ function piattiSegreto(sezione) {
         `    <span class="menu-item-desc">${testoPiatto(p.descrizione)}</span>`,
         '  </div>']
       : [`  <div class="menu-item-main">${nome}</div>`];
-    return ['<div class="menu-item">', ...principale, `  <span class="menu-item-price">${prezzoSegreto(p)}</span>`, '</div>'].join('\n');
+    return ['<div class="menu-item">', ...principale, `  <span class="menu-item-price">${prezzoSegreto(p, lingua)}</span>`, '</div>'].join('\n');
   }).join('\n');
 }
 
@@ -438,18 +499,26 @@ const CARTA_MARKER = {
   'carta-segreto-nota': { stile: 'segreto', parte: 'note', rendi: (s) => (s.nota ? `<p>${testoEsatto(s.nota)}</p>` : '') },
 };
 
+// La lingua di una pagina, dall'attributo lang di <html>: decide quale carta
+// legge (it → carta.json, en → carta.en.json). Senza lang, l'italiano.
+function linguaPagina(html) {
+  const m = /<html\b[^>]*?\slang=["']?([a-z]{2,3})\b/i.exec(html);
+  return m ? m[1].toLowerCase() : 'it';
+}
+
 // Quello che una pagina ha chiesto alla carta e a Chi siamo, per il
 // controllo finale.
-function usoCarta() {
-  return { usata: false, firmata: false, conta: [], qr: { piatti: [], note: [] }, segreto: { piatti: [], note: [] }, chiSiamo: [] };
+function usoCarta(lingua) {
+  return { lingua, usata: false, firmata: false, conta: [], qr: { piatti: [], note: [] }, segreto: { piatti: [], note: [] }, chiSiamo: [] };
 }
 
 function markerCarta(tipo, nome, uso) {
-  const c = carta();
+  const c = carta(uso.lingua);
+  const { lingua } = c;
   uso.usata = true;
   const sezione = (id) => {
     const s = c.sezioni.get(id);
-    if (!s) throw new Error(`carta: la pagina chiede la sezione "${id}", che in ${CARTA_REL} non c'è (ci sono: ${[...c.sezioni.keys()].join(', ')})`);
+    if (!s) throw new Error(`carta: la pagina chiede la sezione "${id}", che in ${c.rel} non c'è (ci sono: ${[...c.sezioni.keys()].join(', ')})`);
     return s;
   };
   if (tipo === 'carta-conta') {
@@ -458,21 +527,22 @@ function markerCarta(tipo, nome, uso) {
     return String(ids.reduce((n, id) => n + sezione(id).piatti.length, 0));
   }
   if (tipo === 'carta-coperto') {
-    if (c.coperto === undefined) throw new Error(`carta: manca "coperto" in ${CARTA_REL} (il prezzo del coperto, o null se non si fa pagare)`);
+    if (c.coperto === undefined) throw new Error(`carta: manca "coperto" in ${c.rel} (il prezzo del coperto, o null se non si fa pagare)`);
     if (c.coperto === null) return '';
     const p = { prezzo: c.coperto, unita: '' };
-    if (nome === 'qr') return `<p class="coperto">Coperto ${prezzoQr(p)}</p>`;
-    if (nome === 'segreto') return `Coperto ${prezzoSegreto(p)}<br>`;
+    const parola = CARTE[lingua].coperto;
+    if (nome === 'qr') return `<p class="coperto">${parola} ${prezzoQr(p, lingua)}</p>`;
+    if (nome === 'segreto') return `${parola} ${prezzoSegreto(p, lingua)}<br>`;
     throw new Error(`@carta-coperto:${nome}: stile sconosciuto (ammessi: qr, segreto)`);
   }
   const def = CARTA_MARKER[tipo];
   if (!def) throw new Error(`marker @${tipo} sconosciuto (ammessi: ${[...Object.keys(CARTA_MARKER), 'carta-conta', 'carta-coperto'].map((t) => '@' + t).join(', ')})`);
   if (nome.includes('+')) throw new Error(`@${tipo}:${nome}: una sezione sola, il "+" vale solo per @carta-conta`);
-  const reso = def.rendi(sezione(nome));
+  const reso = def.rendi(sezione(nome), lingua);
   uso[def.stile][def.parte].push(nome);
   if (def.parte === 'piatti' && !uso.firmata) {
     uso.firmata = true;
-    return `<!-- piatti e prezzi da ${CARTA_REL} (aggiornato ${c.aggiornato}): si cambiano lì, non qui -->\n${reso}`;
+    return `<!-- piatti e prezzi da ${c.rel} (aggiornato ${c.aggiornato}): si cambiano lì, non qui -->\n${reso}`;
   }
   return reso;
 }
@@ -482,7 +552,7 @@ function markerCarta(tipo, nome, uso) {
 function verificaCarta(uso) {
   const problemi = [];
   if (!uso.usata) return problemi;
-  const c = carta();
+  const c = carta(uso.lingua);
   const quante = (lista, id) => lista.filter((x) => x === id).length;
   for (const [id, s] of c.sezioni) {
     const chi = `«${s.titolo}» (${id})`;
@@ -720,6 +790,48 @@ function verificaChiSiamo(uso) {
   return problemi;
 }
 
+// ── La cantina in inglese, copia di quella italiana ──
+// I vini di /menu/cantina/ sono scritti nella pagina, non in un JSON:
+// /en/menu/cantina/ ne tiene una copia con tradotte solo le parole della carta
+// (il metodo, biologico, le regioni...). Perché la copia non resti indietro, la
+// build confronta le due pagine: stesse sezioni, stessi vini nello stesso
+// ordine, stessi prezzi, anche quelli scritti nel dettaglio (il calice del
+// Visciole) e nella riga dei calici in testa. Quando cambia la carta dei vini
+// si cambiano tutte e due le pagine, o la build si ferma.
+const CANTINE = { it: 'menu/cantina/index.html', en: 'en/menu/cantina/index.html' };
+
+function viniDi(rel) {
+  const html = fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  const euro = (s) => (s.match(/€\s?\d+(?:[.,]\d{1,2})?/g) || []).join(' ');
+  const voci = [];
+  let sezione = '';
+  const re = /<section\b[^>]*\bid="([^"]+)"|<p class="calice">([\s\S]*?)<\/p>|<div class="piatto">([\s\S]*?)<\/div>/g;
+  for (const m of html.matchAll(re)) {
+    if (m[1] !== undefined) sezione = m[1];
+    else if (m[2] !== undefined) voci.push(`calici ${euro(m[2])}`);
+    else voci.push(`#${sezione} «${((/<p class="piatto-nome">([\s\S]*?)<\/p>/.exec(m[3]) || [])[1] || '').trim()}» ${euro(m[3])}`);
+  }
+  return voci;
+}
+
+function verificaCantine() {
+  let it;
+  let en;
+  try {
+    it = viniDi(CANTINE.it);
+    en = viniDi(CANTINE.en);
+  } catch (e) {
+    return [`cantina: ${e.code === 'ENOENT' ? `manca ${path.relative(ROOT, e.path)}` : e.message}`];
+  }
+  if (!it.some((v) => v.startsWith('#'))) return [`cantina: nessun vino trovato in ${CANTINE.it} (è cambiato il markup .piatto > .piatto-nome?)`];
+  for (let i = 0; i < Math.max(it.length, en.length); i++) {
+    if (it[i] !== en[i]) {
+      return [`cantina: ${CANTINE.en} non segue ${CANTINE.it} alla voce ${i + 1}: ${en[i] || 'niente'} invece di ${it[i] || 'niente'}. I vini si cambiano in tutte e due le pagine`];
+    }
+  }
+  return [];
+}
+
 let copied = 0;
 let withInclude = 0;
 let menus = 0;
@@ -753,7 +865,7 @@ function walk(srcDir, outDir, isRoot) {
         // fanno partials/header.html e partials/footer.html.
         const problemi = [];
         let menuPagina = 0;
-        const uso = usoCarta();
+        const uso = usoCarta(linguaPagina(raw));
         MARKER_RE.lastIndex = 0;
         const html = raw.replace(MARKER_RE, (marker, tipo, name, offset, testo) => {
           try {
@@ -811,9 +923,13 @@ function walk(srcDir, outDir, isRoot) {
 
 fs.rmSync(DIST, { recursive: true, force: true });
 walk(ROOT, DIST, true);
+for (const problema of verificaCantine()) {
+  console.error(`✗ ${problema}`);
+  failed = true;
+}
 
 if (failed) {
-  console.error('build FALLITA: marker non risolti, menù, carta o Chi siamo non validi.');
+  console.error('build FALLITA: marker non risolti, menù, carta, cantina o Chi siamo non validi.');
   process.exit(1);
 }
 console.log(`build ok → dist/ · ${copied} file copiati · ${withInclude} con include · ${PARTIALS.size} partial usati · ${menus} menù da content/ · carta in ${carte} pagine`);

@@ -35,10 +35,13 @@ const BLOCKED = new Set([
   'eventi/halloween/index.html',
   'pranzo-e-piscina/index.html',
   'pizza-e-bevanda/index.html',
-  // Menù QR da tavolo: standalone, noindex, niente nav del sito. L'unico
-  // link interno è il selettore fra le due facce della stessa carta.
+  // Menù QR da tavolo: standalone, noindex, niente nav del sito. Gli unici
+  // link interni sono il selettore fra le due facce della stessa carta e
+  // quello fra le due lingue. Le pagine inglesi hanno lang="en".
   'menu/index.html',
   'menu/cantina/index.html',
+  'en/menu/index.html',
+  'en/menu/cantina/index.html',
 ]);
 
 if (!fs.existsSync(DIST)) {

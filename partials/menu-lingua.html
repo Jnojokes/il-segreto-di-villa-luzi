@@ -1,0 +1,59 @@
+<script>
+/* Lingua del menù QR (novembre 2026). Il QR dei tavoli porta a /menu/ e
+   l'indirizzo non cambia: chi ha il telefono in un'altra lingua passa
+   all'inglese da qui, prima che la pagina si disegni. Nessun redirect lato
+   server: senza JavaScript, e per i robot, /menu/ resta in italiano.
+   1. ?lang=it o ?lang=en nell'indirizzo (i link IT ed EN): la scelta si
+      salva e la pagina resta dov'è;
+   2. senza ?lang vince la scelta salvata: en porta all'inglese, it resta;
+   3. senza scelta, se nessuna lingua del browser comincia per "it", si passa
+      all'inglese con location.replace, tenendo l'ancora.
+   Passano all'inglese solo le pagine in italiano (html lang="it"), e non
+   quando ci si torna col tasto Indietro; le inglesi non tornano mai da sole
+   all'italiano. L'indirizzo inglese è quello del link rel="alternate"
+   hreflang="en", che deve stare sopra questo script. La chiave è sua, non la
+   vl_lang del concierge: le due scelte restano indipendenti. */
+(function () {
+  var CHIAVE = 'menu-lingua';
+  var radice = document.documentElement;
+  var m = /[?&]lang=(it|en)(?:&|$)/.exec(location.search);
+  var scelta = m && m[1];
+
+  if (scelta) {
+    try { localStorage.setItem(CHIAVE, scelta); } catch (e) {}
+  } else if (radice.lang === 'it' && !indietro()) {
+    var salvata = null;
+    try { salvata = localStorage.getItem(CHIAVE); } catch (e) {}
+    var inglese = salvata === 'en';
+    if (salvata !== 'it' && salvata !== 'en') {
+      var lingue = [].filter.call(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language], Boolean);
+      inglese = lingue.length > 0 && !lingue.some(function (l) { return /^it(?![a-z])/i.test(l); });
+    }
+    var alt = document.querySelector('link[rel="alternate"][hreflang="en"]');
+    if (inglese && alt) {
+      // L'italiano non si mostra mentre arriva l'inglese; se l'inglese tarda
+      // (rete lenta, caricamento fermato) la pagina torna visibile.
+      radice.style.visibility = 'hidden';
+      setTimeout(function () { radice.style.visibility = ''; }, 3000);
+      location.replace(alt.getAttribute('href').replace(/^https?:\/\/[^/]+/, '') + location.search + location.hash);
+    }
+  }
+
+  // IT ed EN tengono l'ancora (#primi resta #primi). Con ?lang nell'indirizzo
+  // lo portano con sé anche i link fra le due facce: con localStorage
+  // bloccato è l'unica memoria della scelta.
+  document.addEventListener('click', function (e) {
+    var dove = e.target.closest ? e.target : null;
+    var lingua = dove && dove.closest('.lingue a');
+    var faccia = dove && !lingua && dove.closest('.facce a');
+    if (lingua) lingua.hash = location.hash;
+    else if (faccia && scelta) faccia.search = '?lang=' + scelta;
+  });
+
+  function indietro() {
+    var p = window.performance;
+    var n = p && p.getEntriesByType && p.getEntriesByType('navigation')[0];
+    return n ? n.type === 'back_forward' : Boolean(p && p.navigation && p.navigation.type === 2);
+  }
+})();
+</script>
