@@ -107,8 +107,7 @@
       "id": "dessert",
       "titolo": "Desserts",
       "piatti": [
-        {"nome": "Cannolo Siciliano", "descrizione": "filled with sweet ricotta", "prezzo": 8},
-        {"nome": "New York Cheesecake", "descrizione": "with salted caramel", "prezzo": 8},
+        {"nome": "New York Cheesecake", "descrizione": "with mixed berries, Nutella and pistachio", "prezzo": 6},
         {"nome": "Tortino al Cioccolato", "descrizione": "individual chocolate cake", "prezzo": 6},
         {"nome": "Tiramisù", "prezzo": 6}
       ]
