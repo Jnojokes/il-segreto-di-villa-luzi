@@ -66,6 +66,9 @@ const SKIP_REL = new Set([
   // Vecchie pagine camere (Room/Suite Villa): sostituite dalle camere
   // regali in /soggiornare/ (2026-07-20).
   'soggiornare/camere',
+  // Il ritratto di Jan Paul Kana: non è più lo chef del Segreto (28/11/2026).
+  // Resta nel repo per le pagine dismesse che lo usano, ma non va online.
+  'assets/img/chef-jan-paul-kana.png',
 ]);
 
 function readPartial(name) {

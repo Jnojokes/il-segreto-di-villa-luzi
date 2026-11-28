@@ -193,8 +193,9 @@ DOLCI_VINI = [
 #  Il testo WhatsApp di partenza era di un altro locale: parlava
 #  di azienda agricola, orto, uova e olio propri, erbe spontanee.
 #  Nessuna di queste cose risulta da villaluzi1737.com, quindi
-#  qui restano solo fatti verificabili: la dimora del 1737, lo
-#  chef Jan Paul Kana, i fornitori già citati in carta, la brace.
+#  qui restano solo fatti verificabili: la dimora del 1737, i
+#  fornitori già citati in carta, la brace (lo chef non si nomina
+#  più dal 28/11/2026).
 # ─────────────────────────────────────────────────────────────
 INTRO = [
     "C'è una dimora del 1737 alle porte di Treia, e dentro una cucina che "
@@ -202,8 +203,7 @@ INTRO = [
     "attraversato tre secoli, e dalla voglia di raccontare le Marche con la "
     "lingua di oggi.",
 
-    "La brigata dello chef Jan Paul Kana, Responsabile Regionale dei Cuochi "
-    "delle Marche, sceglie la materia prima una per una &mdash; la pasta Mancini, "
+    "La brigata del Segreto sceglie la materia prima una per una &mdash; la pasta Mancini, "
     "il suino della Marca IGP, il coniglio di Arcevia, il ciauscolo e la crescia "
     "di queste colline &mdash; e la porta in tavola senza fretta. Accanto, la brace: "
     "il fuoco vivo, che resta il cuore di tutto.",

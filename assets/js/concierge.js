@@ -37,8 +37,8 @@
         label: { it: 'La Domenica al Segreto', en: 'Sunday at Il Segreto' },
         name: { it: 'la Domenica al Segreto', en: 'the Sunday at Il Segreto' },
         desc: {
-          it: 'Pranzo dalle 12:30 con un antipasto e un primo di Chef Jan Paul Kana, una bevuta e la piscina fino alle 18.',
-          en: 'Lunch from 12:30 with a starter and a first course by Chef Jan Paul Kana, one drink and the pool until 18:00.'
+          it: 'Pranzo dalle 12:30 con un antipasto e un primo della cucina del Segreto, una bevuta e la piscina fino alle 18.',
+          en: 'Lunch from 12:30 with a starter and a first course from the Il Segreto kitchen, one drink and the pool until 18:00.'
         }
       },
       aperitivo: {
