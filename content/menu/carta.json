@@ -19,7 +19,6 @@
       {"nome": "Gnocchi alla Zucca", "descrizione": "con guanciale croccante, ricotta salata e cappero fritto", "prezzo": 15},
       {"nome": "Spaghettone alla Gricia", "prezzo": 12},
       {"nome": "Tortellini in Brodo di Gallina", "prezzo": 15},
-      {"nome": "Fusillo al Ragù", "prezzo": 16},
       {"nome": "Pacchero al Coniglio", "descrizione": "su vellutata di piselli", "prezzo": 16}
     ]},
     {"id": "secondi", "titolo": "Secondi piatti", "piatti": [

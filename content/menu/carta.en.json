@@ -27,7 +27,6 @@
         {"nome": "Gnocchi alla Zucca", "descrizione": "pumpkin gnocchi with crispy guanciale, ricotta salata (salted ricotta) and fried capers", "prezzo": 15},
         {"nome": "Spaghettone alla Gricia", "descrizione": "thick spaghetti, guanciale, pecorino, black pepper", "prezzo": 12},
         {"nome": "Tortellini in Brodo di Gallina", "descrizione": "tortellini in hen broth", "prezzo": 15},
-        {"nome": "Fusillo al Ragù", "descrizione": "fusilli with meat ragù", "prezzo": 16},
         {"nome": "Pacchero al Coniglio", "descrizione": "paccheri with rabbit on pea velouté", "prezzo": 16}
       ]
     },
