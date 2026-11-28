@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-04",
+  "aggiornato": "2026-11-28",
   "lingua": "en",
   "coperto": 3,
   "sezioni": [
@@ -12,7 +12,7 @@
         {"nome": "Arancino Croccante", "descrizione": "crispy fried rice ball on a bed of tomato with chopped pistachios", "prezzo": 10},
         {"nome": "Tagliere Degustazione", "descrizione": "tasting board with traditional soup and tripe", "prezzo": 18},
         {"nome": "Coratella d’Agnello", "descrizione": "lamb offal with onion", "prezzo": 8},
-        {"nome": "Carpaccio di Manzo", "descrizione": "beef carpaccio on a chickpea fritter with fennel salad", "prezzo": 15},
+        {"nome": "Carpaccio di Black Angus", "descrizione": "Black Angus beef carpaccio with chargrilled artichoke, yogurt and citrus sauce", "prezzo": 15},
         {"nome": "Degustazione di Formaggi", "descrizione": "cheese selection", "prezzo": 15},
         {"nome": "Prosciutto al Coltello di Suino della Marca IGP", "descrizione": "hand-carved ham, Marche pork PGI", "prezzo": 18},
         {"nome": "Prosciutto Pata Negra al Coltello", "descrizione": "hand-carved Pata Negra Iberian ham, 100 g", "prezzo": 28}
@@ -24,7 +24,7 @@
       "piatti": [
         {"nome": "Tagliatelle ai Porcini", "descrizione": "tagliatelle with porcini mushrooms and crispy guanciale (cured pork cheek)", "prezzo": 18},
         {"nome": "Pappardelle al Cinghiale", "descrizione": "pappardelle with wild boar sauce and mixed berries", "prezzo": 16},
-        {"nome": "Gnocchi de lu Vatte", "descrizione": "gnocchi in duck sauce", "prezzo": 15},
+        {"nome": "Gnocchi alla Zucca", "descrizione": "pumpkin gnocchi with crispy guanciale, ricotta salata (salted ricotta) and fried capers", "prezzo": 15},
         {"nome": "Spaghettone alla Gricia", "descrizione": "thick spaghetti, guanciale, pecorino, black pepper", "prezzo": 12},
         {"nome": "Tortellini in Brodo di Gallina", "descrizione": "tortellini in hen broth", "prezzo": 15},
         {"nome": "Fusillo al Ragù", "descrizione": "fusilli with meat ragù", "prezzo": 16},
@@ -36,7 +36,7 @@
       "titolo": "Main courses",
       "piatti": [
         {"nome": "Guancia di Manzo Brasata", "descrizione": "braised beef cheek, slow-cooked in its own juices", "prezzo": 18},
-        {"nome": "Coniglio in Porchetta", "descrizione": "porchetta-style rabbit with aromatic herbs", "prezzo": 20},
+        {"nome": "Coniglio alla Cacciatora", "descrizione": "hunter-style rabbit", "prezzo": 20},
         {"nome": "Stinco di Maiale", "descrizione": "pork shank with chargrilled cauliflower and potatoes", "prezzo": 15},
         {"nome": "Tagliata di Manzo Argentino", "descrizione": "sliced Argentine beef steak with salt and rosemary", "prezzo": 24},
         {"nome": "Tagliata di Manzo Argentino ai Porcini", "descrizione": "sliced Argentine beef steak with sautéed porcini mushrooms", "prezzo": 28},
@@ -98,7 +98,9 @@
         {"nome": "Patate Anna", "descrizione": "layered sliced potatoes", "prezzo": 6},
         {"nome": "Cicoria Ripassata", "descrizione": "pan-sautéed chicory", "prezzo": 6},
         {"nome": "Bietola", "descrizione": "Swiss chard", "prezzo": 6},
-        {"nome": "Cavolfiore", "descrizione": "cauliflower", "prezzo": 6}
+        {"nome": "Cavolfiore", "descrizione": "cauliflower", "prezzo": 6},
+        {"nome": "Carciofo alla Brace", "descrizione": "chargrilled artichoke", "prezzo": 6},
+        {"nome": "Gratinati Misti", "descrizione": "mixed vegetables au gratin", "prezzo": 6}
       ]
     },
     {
