@@ -69,7 +69,7 @@
       {"nome": "Gratinati Misti", "prezzo": 6}
     ]},
     {"id": "dessert", "titolo": "Dessert", "piatti": [
-      {"nome": "New York Cheesecake", "descrizione": "con frutti di bosco, Nutella e pistacchio", "prezzo": 6},
+      {"nome": "New York Cheesecake", "descrizione": "con frutti di bosco, Nutella o pistacchio, a scelta", "prezzo": 6},
       {"nome": "Tortino al Cioccolato", "prezzo": 6},
       {"nome": "Tiramisù", "prezzo": 6}
     ]}

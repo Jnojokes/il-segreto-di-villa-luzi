@@ -107,7 +107,7 @@
       "id": "dessert",
       "titolo": "Desserts",
       "piatti": [
-        {"nome": "New York Cheesecake", "descrizione": "with mixed berries, Nutella and pistachio", "prezzo": 6},
+        {"nome": "New York Cheesecake", "descrizione": "with your choice of mixed berries, Nutella or pistachio", "prezzo": 6},
         {"nome": "Tortino al Cioccolato", "descrizione": "individual chocolate cake", "prezzo": 6},
         {"nome": "Tiramisù", "prezzo": 6}
       ]
